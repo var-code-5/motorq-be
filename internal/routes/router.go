@@ -24,9 +24,12 @@ func Router() http.Handler {
 
 	r.Use(middlewares.Logger)
 
+	
 	apiRouter := r.PathPrefix("/api").Subrouter()
 	apiRouter.HandleFunc("/ping", ping).Methods("GET")
-
+	
+	RegisterAnalytics(apiRouter)
+	
 	handler := c.Handler(r)
 	return handler
 }
